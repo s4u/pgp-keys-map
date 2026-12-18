@@ -302,10 +302,13 @@ com.semanticcms                 = 0x3FF945C37048D113E997AEC7CE70AA9A5BD10E01
 
 com.servlets                    = noSig
 
-# key revoked and public key is not available
-com.stripe:stripe-java          = \
-                                  0x13A4324B0B93CA280A36CBFD0D50EC67EBBEE268, \
+# old keys revoked (0x13A4...E268 as compromised) and public keys are not available,
+# accept them only for already published versions
+com.stripe:stripe-java:(,34.3.0-beta.1] = \
+                                  0x03292DAC25EB16DC880CF29E4911C7DE5E8C3D53, \
+                                  !0x13A4324B0B93CA280A36CBFD0D50EC67EBBEE268, \
                                   !0xC33033E4B583FE612EDE877C05D02D3D57ABFF46
+com.stripe:stripe-java          = 0x03292DAC25EB16DC880CF29E4911C7DE5E8C3D53
 
 com.sun.activation              = 0xCAE38BC93D90B852D88465DD3A1959EEF8726006
 
